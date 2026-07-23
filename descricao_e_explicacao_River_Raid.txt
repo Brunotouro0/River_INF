@@ -1,0 +1,24 @@
+Trabalho de Algoritmos e Programação: River INF
+Bruno Muniz e Lucas Schnorrenberger
+
+O trabalho consiste no desenvolvimento do jogo River Raid, em C, com a biblioteca RayLib.
+
+	No jogo, o usuário controla um avião que sobrevoa um rio e seu objetivo é chegar ao final de cada fase (marcado por uma linha de chegada), enquanto adquire pontos destruindo (com tiros) navios, pontes e helicópteros, além de desviar dos inimigos e das margens do rio. Para adicionar dificuldade à experiência, a aeronave possui  3 vidas (que são perdidas quando o player colide com algum terreno ou inimigo, mas recuperadas em 1 a cada 1000 pontos marcados), bem como combustível limitado que é gasto conforme o player avança pelas fases e podendo ser reabastecido com barris de gasolina distribuídos ao longo do mapa.
+
+Obs.: As musicas e efeitos sonoros são livres de direitos autorais e que os Sprites foram criados pelos integrantes do grupo.
+
+	O jogo é dividido em 5 fases, que são carregadas a partir de arquivos textos. Na tela inicial do programa, o jogador possui as opções de iniciar um novo jogo ou sair do programa, além de conter uma tabela com os recordes de pontuações de jogos anteriores (essa tabela é carregada de um arquivo binário "highscore.bin", que se localiza na pasta do jogo).
+
+	O avião controlado pelo player sempre é inicializado na parte inferior da tela e pode ser controlado apenas horizontalmente (uma vez que o jogo se trata de um auto-scroller - onde a tela se move sozinha "para cima" com uma velocidade fixa e definida no código do jogo).
+
+Os controles do jogo são:
+A ou seta direita : move o avião para a esquerda;
+D ou seta esquerda : move o avião para a direita;
+W ou seta para cima: aumenta a velocidade do avião;
+S ou seta para baixo: diminui a velocidade do avião;
+R: reseta o nível atual que o player está;
+K ou Espaço: atira um projétil capaz de destruir inimigos ou galões de gasolina;
+Enter: pausa o jogo ou confirma informações no menu;
+Esc: fecha o programa instantaneamente.
+
+	Para cada inimigo eliminado, uma certa quantidade de pontos é adquirida: navios - 30, helicópteros - 60, pontes - 200. Não há pontuação limite de pontuação máxima, no entanto, o jogador pode obter uma pontuação maior que alguma presente no arquivo binário de recorder, sendo apresentado a uma tela para registrar seu nome, com isso, seu recorde (bem como o nome digitado) será apresentado no menu do jogo. Se o jogador perder todas as vidas, uma tela de "Fim de jogo" é apresentada e o jogador volta ao menu inicial. Caso ele complete as 5 fases, a mensagem "Você venceu!" aparece na tela e o jogador também é redirecionado ao menu inicial.

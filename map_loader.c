@@ -1,0 +1,151 @@
+#include "game.h"
+
+void load_phase(GameData* game, int phase_num) {
+    char filename[64];
+    sprintf(filename, "sample_maps/fase%d.txt", phase_num);
+
+    FILE* file = fopen(filename, "r"); //abre o arquivo das fases para modo leitura (como é um arquivo txt, nao precisa ser "rb")
+    if (file == NULL) {
+        printf("Erro ao abrir o arquivo de mapa %s\n", filename);
+        return;
+    }
+
+    int i = 0;
+    while (i < PHASE_HEIGHT && fgets(game->map[i], MAP_WIDTH + 2, file) != NULL) { //conta a altura do mapa e verifica se chegou ao final do arquivo
+        i++;
+    }
+    game->current_phase_height = i; //atribui ao nivel que esta sendo jogado a altura que ele contou no while anterior
+    fclose(file); //fecha o arquivo txt
+
+    game->finish_line_y = 0; //inicia a posicao da linha de chegada como 0
+    bool found_finish = false;
+    for (int y = 0; y < game->current_phase_height; y++) {
+        for (int x = 0; x < MAP_WIDTH; x++) {
+            if (game->map[y][x] == 'L') {
+                game->finish_line_y = y; //encontra a posicao y da linha de chegada da fase
+                found_finish = true;
+                break;
+            }
+        }
+        if (found_finish) break;
+    }
+
+    int enemy_count = 0;
+    for (int y = 0; y < game->current_phase_height && enemy_count < MAX_ENEMIES; y++) {
+        for (int x = 0; x < MAP_WIDTH && enemy_count < MAX_ENEMIES; x++) {
+            char cell = game->map[y][x];
+
+            if (cell == 'N' || cell == 'X' || cell == 'P' || cell == 'G') { //analisa quadradinho por quadradinho
+                game->enemies[enemy_count].x = (float)x;
+                game->enemies[enemy_count].y = (float)y;
+                game->enemies[enemy_count].active = true;
+
+                if (cell == 'N') game->enemies[enemy_count].type = ENTITY_SHIP; //le caractere N como um navio e do tipo ENTITY_SHIP
+                else if (cell == 'X') game->enemies[enemy_count].type = ENTITY_HELICOPTER; //le caractere X como um helicoptero e do tipo ENTITY_HELICOPTER
+                else if (cell == 'P') game->enemies[enemy_count].type = ENTITY_BRIDGE_PIECE; //le caractere P como uma ponte e do tipo ENTITY_BRIDGE_PIECE
+                else if (cell == 'G') { //le caractere G como uma gasolina e do tipo ENTITY_FUEL_STATION
+                    game->enemies[enemy_count].type = ENTITY_FUEL_STATION;
+                    int w = 0;
+                    while (x + w < MAP_WIDTH && game->map[y][x + w] == 'G') w++;
+                    game->enemies[enemy_count].width = w;
+                    x += w - 1;
+                }
+                if (cell != 'G') game->enemies[enemy_count].width = 1;
+                enemy_count++; //conta quantos inimigos tem na tela
+            }
+        }
+    }
+}
+
+bool load_highscores(GameData* game) {
+    FILE* file = fopen("highscore.bin", "rb"); //abre o arquivo binario "higscores.bin"
+    if (file == NULL) {
+        game->num_highscores = 0; //se nao consegue abrir o arquivo, define que nao existem highscores
+        return false;
+    }
+    fread(&game->num_highscores, sizeof(int), 1, file); //se conseguir abrir, conta quantos recordes tem
+    if (game->num_highscores > MAX_HIGHSCORES) game->num_highscores = MAX_HIGHSCORES;
+    fread(game->highscores, sizeof(HighScore), game->num_highscores, file);
+    fclose(file);
+    return true;
+}
+
+void save_highscores(GameData* game) {
+    FILE* file = fopen("highscore.bin", "wb"); //escreve no arquivo binario os novos recordes registrados (primeiro ele apaga o conteudo e depois escreve os recordes salvos dnv
+    if (file == NULL)
+        return;
+    fwrite(&game->num_highscores, sizeof(int), 1, file);
+    fwrite(game->highscores, sizeof(HighScore), game->num_highscores, file);
+    fclose(file);
+}
+
+void initialize_game(GameData* game) { //define as condicoes iniciais do player na fase 1
+    game->state = STATE_MENU;
+    game->current_phase = 1;
+    game->player.lives = 3;
+    game->player.score = 0;
+    game->player.fuel = 100.0f;
+    game->player.x = MAP_WIDTH / 2;
+    game->player.rapid_fire_cooldown = 0;
+    game->menu_selected = 0;
+    game->paused = 0;
+    game->current_name[0] = '\0';
+    game->current_scroll_speed = SCROLL_SPEED_NORMAL;
+
+    //FLAGS INICIAIS
+    game->trigger_shoot_sound = false;
+    game->trigger_music_start = false;
+    game->trigger_music_stop = false;
+    game->trigger_gameover_sound = false;
+    game->trigger_gamewon_sound = false;
+
+    for (int i = 0; i < MAX_BULLETS; i++) game->bullets[i].active = false;
+    load_highscores(game);
+}
+
+void reset_level(GameData* game) { //funcao que reseta o level
+    for (int i = 0; i < MAX_ENEMIES; i++) game->enemies[i].active = false; //desativa todos os inimigos
+    for (int i = 0; i < MAX_BULLETS; i++) game->bullets[i].active = false; //desativa todas as balas
+    load_phase(game, game->current_phase); //recarrega a partir da fase em que o player está
+    game->camera_y = (float)(game->current_phase_height - SCREEN_GRID_HEIGHT); //posiciona a camera no inicio da fase
+    game->player.x = MAP_WIDTH / 2; //posiciona o player no centro da tela
+    game->player.y = game->camera_y + PLAYER_SCREEN_Y; //posiciona o player no inicio da fase
+    game->current_scroll_speed = SCROLL_SPEED_NORMAL;
+}
+
+
+bool is_terrain(GameData* game, float x, float y) { //funcao que verifica que a celula em questao é um terreno
+    int ix = (int)x;
+    int iy = (int)y;
+    if (ix < 0 || ix >= MAP_WIDTH) return true;
+    if (iy >= game->current_phase_height) return true;
+    if (iy < 0) return false;
+    char cell = game->map[iy][ix];
+    return (cell == 'T');
+}
+
+void add_highscore(GameData* game, const char* name, int score) { //funcao que adiciona um novo highscore no arquvio highscore.bin
+    if (game->num_highscores < MAX_HIGHSCORES) {
+        strcpy(game->highscores[game->num_highscores].name, name); //strcpy copia o conteudo de uma string para a outra até o fim da string
+        game->highscores[game->num_highscores].score = score;
+        game->num_highscores++;
+    } else {
+        strcpy(game->highscores[MAX_HIGHSCORES - 1].name, name);
+        game->highscores[MAX_HIGHSCORES - 1].score = score;
+    }
+    for (int i = 0; i < game->num_highscores - 1; i++) {
+        for (int j = i + 1; j < game->num_highscores; j++) {
+            if (game->highscores[i].score < game->highscores[j].score) {
+                HighScore temp = game->highscores[i];
+                game->highscores[i] = game->highscores[j];
+                game->highscores[j] = temp;
+            }
+        }
+    }
+    save_highscores(game);
+}
+
+bool is_highscore(GameData* game, int score) { //funcao que verifica se a pontuacao do player é um highscore ou nao
+    if (game->num_highscores < MAX_HIGHSCORES) return true; //se a lista de highscores nao esta preenchida, qualquer pontuacao vira um highscore e é registrada
+    return score > game->highscores[MAX_HIGHSCORES - 1].score; //retorna true se o score for maior que o ultimo score registrado nos recordes e o contrario se nao for
+}

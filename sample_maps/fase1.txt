@@ -1,0 +1,314 @@
+TTTTT                  T
+TTTT                   T
+TTT                  TTT
+TTT                 TTTT
+TTTT              TTTTTT
+TTTTT            TTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT           TTTTTT
+TTTTTT            TTTTTT
+TTTTTTTT         TTTTTTT
+TTTTTTTT         TTTTTTT
+TTTTT                  T
+TTTT                   T
+TTT                  TTT
+TTT                 TTTT
+TTTT              TTTTTT
+TTTTT            TTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT           TTTTTT
+TTTTTT            TTTTTT
+TTTTTTTT         TTTTTTT
+TTTTTTTT         TTTTTTT
+TTTTT                  T
+TTTT                   T
+TTT                  TTT
+TTT                 TTTT
+TTTT              TTTTTT
+TTTTT            TTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT           TTTTTT
+TTTTTT            TTTTTT
+TTTTTTTT         TTTTTTT
+TTTTTTTT         TTTTTTT
+TTTTTTTLLLLLLLLLLLTTTTTT
+TTTTTT            TTTTTT
+TTTTT             TTTTTT
+TTTT       N      TTTTTT
+TTT             TTTTTTTT
+TTT   N        TTTTTTTTT
+TTTT            TTTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT    N      TTTTTT
+TTTTTTTT          TTTTTT
+TTTTTTTT            TTTT
+TTTTTTT              TTT
+TTTTTT        GGGG    TT
+TTTTT                  T
+TTTT    N              T
+TTT                  TTT
+TTT                 TTTT
+TTTT       N      TTTTTT
+TTTTT            TTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT     N     TTTTTT
+TTTTTT            TTTTTT
+TTT             TTTTTTTT
+TTT    N       TTTTTTTTT
+TTTT            TTTTTTTT
+TTTTTTN          TTTTTTT
+TTTTTTT           TTTTTT
+TTTTTTTT        N  TTTTT
+TTTTTTTT            TTTT
+TTTTTTT              TTT
+TTTTTT                TT
+TTTTT   GGGG   N       T
+TTTT                   T
+TTT                  TTT
+TTT                 TTTT
+TTTT              TTTTTT
+TTTTT            TTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT    N      TTTTTT
+TTTTTT            TTTTTT
+TTT             TTTTTTTT
+TTT   N        TTTTTTTTT
+TTTT            TTTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT    N      TTTTTT
+TTTTTTTT           TTTTT
+TTTTTTTT            TTTT
+TTTTTTT    N         TTT
+TTTTTT                TT
+TTTTT          GGGG    T
+TTTT                   T
+TTT    N             TTT
+TTT                 TTTT
+TTTT              TTTTTT
+TTTTT            TTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT           TTTTTT
+TTTTTT         N  TTTTTT
+TTTTTT            TTTTTT
+TTTTT             TTTTTT
+TTTT              TTTTTT
+TTT   GGGG      TTTTTTTT
+TTT            TTTTTTTTT
+TTTT   N        TTTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT           TTTTTT
+TTTTTTTT       N   TTTTT
+TTTTTTTT            TTTT
+TTTTTTT              TTT
+TTTTTT                TT
+TTTTT       N          T
+TTTT                   T
+TTT              N   TTT
+TTT                 TTTT
+TTTT   N          TTTTTT
+TTTTT            TTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT           TTTTTT
+TTTTTT            TTTTTT
+TTT             TTTTTTTT
+TTT   N        TTTTTTTTT
+TTTT            TTTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT           TTTTTT
+TTTTTTTT           TTTTT
+TTTTTTTT            TTTT
+TTTTTTT              TTT
+TTTTTT    N           TT
+TTTTT          GGGG    T
+TTTT                   T
+TTT                  TTT
+TTT   N             TTTT
+TTTT              TTTTTT
+TTTTT            TTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT           TTTTTT
+TTTTTT            TTTTTT
+TTT             TTTTTTTT
+TTT    N       TTTTTTTTT
+TTTT            TTTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT           TTTTTT
+TTTTTTTT           TTTTT
+TTTTTTTT            TTTT
+TTTTTTT              TTT
+TTTTTT                TT
+TTTTT     GGGG         T
+TTTT                   T
+TTT  N               TTT
+TTT                 TTTT
+TTTT              TTTTTT
+TTTTT      N     TTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT           TTTTTT
+TTTTTT       N    TTTTTT
+TTTTTT            TTTTTT
+TTTTT             TTTTTT
+TTTT              TTTTTT
+TTT             TTTTTTTT
+TTT   GGGG     TTTTTTTTT
+TTTT            TTTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT           TTTTTT
+TTTTTTTT           TTTTT
+TTTTTTTT     N      TTTT
+TTTTTTT              TTT
+TTTTTT                TT
+TTTTT           N      T
+TTTT                   T
+TTT N                TTT
+TTT                 TTTT
+TTTT              TTTTTT
+TTTTT            TTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT           TTTTTT
+TTTTTT            TTTTTT
+TTT             TTTTTTTT
+TTT  N   GGGG  TTTTTTTTT
+TTTT            TTTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT           TTTTTT
+TTTTTTTT           TTTTT
+TTTTTT           TTTTTTT
+TTTTTTT           TTTTTT
+TTTTTT       N    TTTTTT
+TTTTTT            TTTTTT
+TTTTT             TTTTTT
+TTTT              TTTTTT
+TTT             TTTTTTTT
+TTT  GGGG      TTTTTTTTT
+TTTT            TTTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT           TTTTTT
+TTTTTTTT           TTTTT
+TTTTTTTT      N     TTTT
+TTTTTTT              TTT
+TTTTTT                TT
+TTTTT           N      T
+TTTT                   T
+TTT N                TTT
+TTT                 TTTT
+TTTT              TTTTTT
+TTTTT            TTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT           TTTTTT
+TTTTTT            TTTTTT
+TTT             TTTTTTTT
+TTT  N   GGGG  TTTTTTTTT
+TTTT            TTTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT           TTTTTT
+TTTTTTTT           TTTTT
+TTTTTTT           TTTTTT
+TTTTTT            TTTTTT
+TTT             TTTTTTTT
+TTT     N      TTTTTTTTT
+TTTT            TTTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT           TTTTTT
+TTTTTTTT           TTTTT
+TTTTTTTT            TTTT
+TTTTTTT              TTT
+TTTTTT            N   TT
+TTTTT   GGGG           T
+TTTT                   T
+TTT                  TTT
+TTT                 TTTT
+TTTT              TTTTTT
+TTTTT            TTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT    N      TTTTTT
+TTTTTT            TTTTTT
+TTT             TTTTTTTT
+TTT            TTTTTTTTT
+TTTT   N        TTTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT           TTTTTT
+TTTTTTTT           TTTTT
+TTTTTTTT            TTTT
+TTTTTTT              TTT
+TTTTTT                TT
+TTTTT         GGGG     T
+TTTT   N               T
+TTT                  TTT
+TTT                 TTTT
+TTTT              TTTTTT
+TTTTT            TTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT           TTTTTT
+TTTTTT        N   TTTTTT
+TTTTTT            TTTTTT
+TTTTT             TTTTTT
+TTTT              TTTTTT
+TTT   GGGG      TTTTTTTT
+TTT            TTTTTTTTT
+TTTT            TTTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT           TTTTTT
+TTTTTTTT           TTTTT
+TTTTTTTT            TTTT
+TTTTTTT       N      TTT
+TTTTTT                TT
+TTTTT                  T
+TTTT              N    T
+TTT                  TTT
+TTT   N             TTTT
+TTTT              TTTTTT
+TTTTT            TTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT           TTTTTT
+TTTTTT            TTTTTT
+TTT             TTTTTTTT
+TTT   N        TTTTTTTTT
+TTTT            TTTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT           TTTTTT
+TTTTTTTT      N    TTTTT
+TTTTTTTT            TTTT
+TTTTTTT              TTT
+TTTTTT                TT
+TTTTT          GGGG    T
+TTTT                 TTT
+TTT    N             TTT
+TTT                 TTTT
+TTTT              TTTTTT
+TTTTT            TTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT           TTTTTT
+TTTTTT            TTTTTT
+TTT             TTTTTTTT
+TTT    N       TTTTTTTTT
+TTTT            TTTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT           TTTTTT
+TTTTTTTT           TTTTT
+TTTTTTTT    GGGG    TTTT
+TTTTTTT              TTT
+TTTTTT                TT
+TTTTT                  T
+TTTT                   T
+TTT   N              TTT
+TTT             N   TTTT
+TTTT              TTTTTT
+TTTTT            TTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT           TTTTTT
+TTTTTT     N      TTTTTT
+TTTTTT            TTTTTT
+TTTTT             TTTTTT
+TTTT   GGGG      TTTTTTT
+TTT             TTTTTTTT
+TTT            TTTTTTTTT
+TTTT            TTTTTTTT
+TTTTTT           TTTTTTT
+TTTTTTT           TTTTTT
+TTTTTTTT           TTTTT
+TTTTTTTT            TTTT
+TTTTTTT              TTT
+TTTTTT                TT
+TTTTT                 TT
+TTTT                  TT
